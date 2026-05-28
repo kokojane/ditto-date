@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DITTO SYSTEM BREACH 🐻</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Share+Tech+Mono&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink: #ff8fab;
+      --light-pink: #ffb3c6;
+      --pale: #fff0f3;
+      --deep-pink: #c9184a;
+      --cream: #ffe5ec;
+      --text: #4a1942;
+      --green: #00ff41;
+      --dark: #0d0d0d;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: background 1s ease;
+    }
+    body.cute { background: var(--pale); }
+
+    /* ── Falling hearts ── */
+    .bg-hearts {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+      opacity: 0; transition: opacity 1.2s ease;
+    }
+    body.cute .bg-hearts { opacity: 1; }
+    .heart-particle {
+      position: absolute; top: -60px;
+      animation: fall linear infinite; opacity: .55;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: .6; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ══════════════════════════════
+       HACKER TERMINAL
+    ══════════════════════════════ */
+    #hackerScreen {
+      position: relative; z-index: 10;
+      width: min(560px, 92vw);
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--green);
+      padding: 28px 32px 32px;
+      border: 1px solid #00ff4133;
+      border-radius: 4px;
+      background: rgba(0,255,65,.03);
+      box-shadow: 0 0 40px rgba(0,255,65,.12), inset 0 0 20px rgba(0,255,65,.04);
+    }
+    .terminal-bar {
+      display: flex; gap: 8px; margin-bottom: 20px; align-items: center;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+    .term-title { font-size: .75rem; opacity: .45; margin-left: 8px; }
+
+    .term-line {
+      font-size: .88rem; line-height: 2;
+      opacity: 0; transition: opacity .15s;
+      white-space: pre-wrap; word-break: break-all;
+    }
+    .term-line.show { opacity: 1; }
+    .term-line.err  { color: #ff4d6d; }
+    .term-line.warn { color: #ffd166; }
+    .term-line.love { color: #ff8fab; }
+    .term-line.dim  { color: #00ff4188; }
+
+    .cursor {
+      display: inline-block; width: 9px; height: 1.1em;
+      background: var(--green); margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink .7s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ══════════════════════════════
+       MAIN CUTE CARD
+    ══════════════════════════════ */
+    #mainCard {
+      position: relative; z-index: 1;
+      background: white; border-radius: 32px;
+      padding: 44px 40px 40px;
+      max-width: 460px; width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(255,100,130,.22), 0 2px 8px rgba(255,100,130,.10);
+      display: none;
+      animation: cardIn .8s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes cardIn {
+      from { transform: scale(.7) translateY(40px); opacity: 0; }
+      to   { transform: scale(1)  translateY(0);    opacity: 1; }
+    }
+
+    .ditto-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      color: white; font-size: .72rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(118,75,162,.35);
+    }
+    .ditto-badge .hack-tag {
+      background: rgba(255,255,255,.25); border-radius: 10px;
+      padding: 1px 6px; font-size: .65rem;
+    }
+
+    /* Bear */
+    .bear-wrap { position: relative; display: inline-block; margin-bottom: 6px; }
+    .bear {
+      font-size: 6rem; line-height: 1; display: block;
+      filter: drop-shadow(0 4px 12px rgba(255,100,130,.35));
+      user-select: none;
+    }
+    .bear.wiggle { animation: wiggle .5s ease; }
+    .bear.happy  { animation: bounce .4s ease infinite alternate; }
+    @keyframes wiggle {
+      0%,100%{ transform: rotate(0); }
+      25%    { transform: rotate(-12deg) scale(1.1); }
+      75%    { transform: rotate(12deg)  scale(1.1); }
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-10px); }
+    }
+    .heart-burst { position: absolute; inset: 0; pointer-events: none; }
+    .burst-heart {
+      position: absolute; font-size: 1.6rem;
+      animation: burstOut .8s ease-out forwards; opacity: 0;
+    }
+    @keyframes burstOut {
+      0%   { transform: translate(-50%,-50%) scale(.2); opacity: 1; }
+      100% { transform: translate(var(--tx),var(--ty)) scale(1.3); opacity: 0; }
+    }
+
+    /* Card text */
+    .subtitle {
+      font-size: .82rem; color: var(--light-pink); font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .question {
+      font-size: 1.4rem; font-weight: 900; color: var(--text);
+      line-height: 1.5; margin-bottom: 26px;
+    }
+    .question em { color: var(--deep-pink); font-style: normal; }
+    .step-heading {
+      font-size: 1.2rem; font-weight: 900; color: var(--text); margin-bottom: 4px;
+    }
+    .step-sub {
+      font-size: .85rem; color: #b5838d; font-weight: 700; margin-bottom: 20px;
+    }
+
+    /* Buttons */
+    .btn-area {
+      display: flex; gap: 14px; justify-content: center;
+      flex-wrap: wrap; min-height: 54px;
+    }
+    .btn {
+      border: none; border-radius: 50px;
+      padding: 13px 32px; font-family: inherit;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      user-select: none; white-space: nowrap;
+    }
+    .btn:active { transform: scale(.95) !important; }
+    .btn-yes {
+      background: linear-gradient(135deg, #ff8fab, #ff4d6d);
+      color: white; box-shadow: 0 6px 20px rgba(255,77,109,.4);
+    }
+    .btn-yes:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(255,77,109,.5); }
+    .btn-no {
+      background: var(--cream); color: var(--deep-pink);
+      box-shadow: 0 4px 14px rgba(255,100,130,.15);
+      position: absolute;
+    }
+    .no-count {
+      font-size: .78rem; color: #ccc; margin-top: 12px; min-height: 16px;
+    }
+
+    /* Progress dots */
+    .progress-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; }
+    .pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--cream); transition: all .3s; }
+    .pdot.done   { background: var(--light-pink); }
+    .pdot.active { background: var(--deep-pink); transform: scale(1.3); }
+
+    /* Choice grid */
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+    .choice-card {
+      border: 2.5px solid var(--cream); border-radius: 18px;
+      padding: 14px 8px; cursor: pointer; transition: all .2s; background: white;
+    }
+    .choice-card:hover { border-color: var(--pink); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255,143,171,.25); }
+    .choice-card.selected { border-color: var(--deep-pink); background: var(--cream); transform: scale(1.04); }
+    .choice-card .icon  { font-size: 2rem; display: block; margin-bottom: 5px; }
+    .choice-card .label { font-size: .85rem; font-weight: 800; color: var(--text); }
+    .choice-card .desc  { font-size: .7rem; color: #b5838d; margin-top: 2px; font-weight: 600; }
+
+    .next-btn {
+      margin-top: 14px; width: 100%;
+      background: linear-gradient(135deg, #ff8fab, #ff4d6d);
+      color: white; border: none; border-radius: 50px;
+      padding: 13px; font-family: inherit; font-size: .95rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 6px 20px rgba(255,77,109,.35);
+      transition: transform .15s, opacity .15s;
+      opacity: .4; pointer-events: none;
+    }
+    .next-btn.active { opacity: 1; pointer-events: all; }
+    .next-btn.active:hover { transform: scale(1.04); }
+
+    /* Final */
+    .date-plan {
+      background: var(--cream); border-radius: 18px;
+      padding: 18px; margin: 16px 0; text-align: left;
+    }
+    .date-plan-title {
+      font-size: .72rem; font-weight: 800; color: var(--light-pink);
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .plan-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dashed #ffd6e0;
+      font-size: .9rem; font-weight: 700; color: var(--text);
+    }
+    .plan-row:last-child { border-bottom: none; }
+    .plan-row .plan-icon { font-size: 1.3rem; }
+    .plan-row .plan-text { flex: 1; }
+    .plan-row .plan-badge {
+      font-size: .68rem; background: var(--deep-pink); color: white;
+      border-radius: 10px; padding: 2px 8px; font-weight: 800;
+    }
+    .final-msg {
+      font-size: 1.25rem; font-weight: 900; color: var(--deep-pink); line-height: 1.6; margin-bottom: 10px;
+    }
+    .final-sub { font-size: .85rem; color: #b5838d; font-weight: 700; }
+    .spin-star { font-size: 2rem; display: inline-block; animation: spin 3s linear infinite; margin-top: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ditto-footer { margin-top: 18px; font-size: .7rem; color: #ddd; font-weight: 700; }
+    .ditto-footer span { color: #a78bfa; }
+
+    @media(max-width:400px) {
+      #mainCard { padding: 32px 20px 28px; }
+      .bear { font-size: 5rem; }
+      .question { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-hearts" id="bgHearts"></div>
+
+<!-- ══ HACKER TERMINAL ══ -->
+<div id="hackerScreen">
+  <div class="terminal-bar">
+    <div class="dot r"></div>
+    <div class="dot y"></div>
+    <div class="dot g"></div>
+    <span class="term-title">ditto.ai — terminal v2.4.1</span>
+  </div>
+  <div id="termLines"></div>
+  <div class="cursor" id="termCursor"></div>
+</div>
+
+<!-- ══ CUTE CARD ══ -->
+<div id="mainCard">
+  <div class="ditto-badge">🟣 Ditto <span class="hack-tag">⚡ hacked</span></div>
+
+  <div class="bear-wrap">
+    <div class="bear" id="bear">🐻</div>
+    <div class="heart-burst" id="heartBurst"></div>
+  </div>
+
+  <div class="progress-dots" id="progressDots">
+    <div class="pdot active"></div>
+    <div class="pdot"></div>
+    <div class="pdot"></div>
+    <div class="pdot"></div>
+  </div>
+
+  <!-- Step 1 -->
+  <div id="step1">
+    <p class="subtitle">You've got mail 💌</p>
+    <p class="question" id="questionText">
+      Dear <em>Abby</em>, 🐻<br/>
+      Will you go on a <em>date</em> with me?
+    </p>
+    <div class="btn-area">
+      <button class="btn btn-yes" onclick="sayYes()">Yes!! Let's go! 💕</button>
+      <button class="btn btn-no" id="btnNo">No 🙅</button>
+    </div>
+    <p class="no-count" id="noCount"></p>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step2" style="display:none">
+    <p class="step-heading">Where should we eat? 🍽️</p>
+    <p class="step-sub">Pick a spot for our Ditto date!</p>
+    <div class="choice-grid" id="restaurantGrid">
+      <div class="choice-card" onclick="selectChoice('restaurant',this,'🍣','Sushi')">
+        <span class="icon">🍣</span><div class="label">Sushi</div><div class="desc">Fresh & fancy</div>
+      </div>
+      <div class="choice-card" onclick="selectChoice('restaurant',this,'🍝','Italian')">
+        <span class="icon">🍝</span><div class="label">Italian</div><div class="desc">Pasta & wine</div>
+      </div>
+      <div class="choice-card" onclick="selectChoice('restaurant',this,'🍜','Ramen')">
+        <span class="icon">🍜</span><div class="label">Ramen</div><div class="desc">Cozy & warm</div>
+      </div>
+      <div class="choice-card" onclick="selectChoice('restaurant',this,'🥩','Steakhouse')">
+        <span class="icon">🥩</span><div class="label">Steakhouse</div><div class="desc">Treat yourself</div>
+      </div>
+    </div>
+    <button class="next-btn" id="nextStep2" onclick="goToStep(3)">Next →</button>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="step3" style="display:none">
+    <p class="step-heading">What should we do after? 🎬</p>
+    <p class="step-sub">Make it a full Ditto Date night!</p>
+    <div class="choice-grid" id="activityGrid">
+      <div class="choice-card" onclick="selectChoice('activity',this,'🎬','Movie Night')">
+        <span class="icon">🎬</span><div class="label">Movie</div><div class="desc">Cinema night</div>
+      </div>
+      <div class="choice-card" onclick="selectChoice('activity',this,'🚶','Evening Walk')">
+        <span class="icon">🚶</span><div class="label">Evening Walk</div><div class="desc">Just us & stars</div>
+      </div>
+      <div class="choice-card" onclick="selectChoice('activity',this,'☕','Dessert Café')">
+        <span class="icon">☕</span><div class="label">Dessert</div><div class="desc">Something sweet</div>
+      </div>
+      <div class="choice-card" onclick="selectChoice('activity',this,'🎮','Arcade')">
+        <span class="icon">🎮</span><div class="label">Arcade</div><div class="desc">Competitively fun</div>
+      </div>
+    </div>
+    <button class="next-btn" id="nextStep3" onclick="goToStep(4)">See the plan! 🎉</button>
+  </div>
+
+  <!-- Step 4 -->
+  <div id="step4" style="display:none">
+    <div class="bear happy">🐻</div>
+    <div class="final-msg">IT'S A DATE!! 🎉<br/><em style="color:var(--deep-pink)">Ditto approves.</em></div>
+    <div class="date-plan">
+      <div class="date-plan-title">📋 Official Ditto Date Plan</div>
+      <div class="plan-row">
+        <span class="plan-icon" id="finalRestIcon">🍽️</span>
+        <span class="plan-text"  id="finalRestText">Dinner</span>
+        <span class="plan-badge">Dinner</span>
+      </div>
+      <div class="plan-row">
+        <span class="plan-icon" id="finalActIcon">🎉</span>
+        <span class="plan-text"  id="finalActText">Activity</span>
+        <span class="plan-badge">After</span>
+      </div>
+      <div class="plan-row">
+        <span class="plan-icon">🐻</span>
+        <span class="plan-text">You + Me</span>
+        <span class="plan-badge" style="background:#667eea">Ditto ❤️</span>
+      </div>
+    </div>
+    <div class="final-sub">Sent with love via unauthorized Ditto access 💕</div>
+    <div class="spin-star">🌸</div>
+  </div>
+
+  <div class="ditto-footer">⚡ <span>Ditto</span> systems successfully breached — with love</div>
+</div>
+
+<script>
+/* ── Falling hearts ── */
+const bgHearts = document.getElementById('bgHearts');
+['💕','💗','💓','🌸','💞','🌷','✨'].forEach(e => {
+  for (let j = 0; j < 3; j++) {
+    const el = document.createElement('span');
+    el.className = 'heart-particle';
+    el.textContent = e;
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (.8 + Math.random() * 1.2) + 'rem';
+    el.style.animationDuration = (6 + Math.random() * 8) + 's';
+    el.style.animationDelay = (-Math.random() * 12) + 's';
+    bgHearts.appendChild(el);
+  }
+});
+
+/* ── Terminal script ── */
+// Change this name 👇
+const HER_NAME = 'Abby';
+
+const lines = [
+  { text: '$ ssh root@ditto.ai',                              cls: '',     delay: 0 },
+  { text: 'Connecting to ditto.ai:22...',                     cls: 'dim',  delay: 700 },
+  { text: 'Connection established. ✓',                        cls: '',     delay: 1500 },
+  { text: '$ sudo override --security --all',                  cls: '',     delay: 2100 },
+  { text: '[WARN] Unauthorized access detected.',              cls: 'warn', delay: 2800 },
+  { text: '[WARN] Security team has been notified.',           cls: 'warn', delay: 3300 },
+  { text: '$ echo "worth it"',                                cls: '',     delay: 3900 },
+  { text: 'worth it',                                         cls: 'love', delay: 4400 },
+  { text: '$ inject --override --recipient="' + HER_NAME + '"', cls: '',   delay: 5000 },
+  { text: '[ERR]  Firewall blocked... retrying (1/3)',         cls: 'err',  delay: 5700 },
+  { text: '[ERR]  Firewall blocked... retrying (2/3)',         cls: 'err',  delay: 6300 },
+  { text: '[OK]   Firewall bypassed. ✓',                      cls: 'love', delay: 7100 },
+  { text: '[OK]   Message delivered to ' + HER_NAME + '. ❤️', cls: 'love', delay: 7600 },
+  { text: '',                                                  cls: '',     delay: 8000 },
+  { text: '$ redirecting to surprise...',                      cls: 'love', delay: 8200 },
+];
+
+const container = document.getElementById('termLines');
+let maxDelay = 0;
+
+lines.forEach(({ text, cls, delay }) => {
+  if (delay > maxDelay) maxDelay = delay;
+  setTimeout(() => {
+    const div = document.createElement('div');
+    div.className = 'term-line ' + cls;
+    div.textContent = text;
+    container.appendChild(div);
+    requestAnimationFrame(() => div.classList.add('show'));
+    // auto-scroll
+    div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, delay);
+});
+
+// Transition to cute card
+setTimeout(() => {
+  const hs = document.getElementById('hackerScreen');
+  hs.style.transition = 'opacity .8s, transform .8s';
+  hs.style.opacity = '0';
+  hs.style.transform = 'scale(.92)';
+  document.body.classList.add('cute');
+  setTimeout(() => {
+    hs.style.display = 'none';
+    const card = document.getElementById('mainCard');
+    card.style.display = 'block';
+    setTimeout(placeNoBtn, 50);
+  }, 800);
+}, maxDelay + 1100);
+
+/* ── No button run-away ── */
+const btnNo    = document.getElementById('btnNo');
+const bear     = document.getElementById('bear');
+const noCount  = document.getElementById('noCount');
+const question = document.getElementById('questionText');
+let noClicks = 0, isRunning = false;
+
+const noMessages = [
+  'Wait… are you sure? 🥺',
+  'Please reconsider… 😢',
+  'I hacked Ditto for THIS?! 😭',
+  'The bear is crying… 😢',
+  'Come on, please!!!',
+  "I'll be so heartbroken…",
+  'I risk getting fired for you 😭',
+  'Pretty please with ramen on top!!!',
+  'Bear says: absolutely not acceptable 🐻',
+  "You can't click it anyway 😏",
+];
+const bearSad = ['😢','😭','🥺','😿'];
+
+function placeNoBtn() {
+  const card = document.getElementById('mainCard');
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  const bw = btnNo.offsetWidth || 100, bh = btnNo.offsetHeight || 50;
+  btnNo.style.left = (20 + Math.random() * (cw - bw - 40)) + 'px';
+  btnNo.style.top  = (20 + Math.random() * (ch - bh - 40)) + 'px';
+}
+
+function runAway() {
+  if (isRunning) return;
+  isRunning = true;
+  noClicks++;
+
+  if (noClicks <= noMessages.length) {
+    noCount.textContent = noMessages[noClicks - 1];
+    noCount.style.color = '#ff8fab';
+  }
+  bear.textContent = bearSad[Math.min(noClicks - 1, bearSad.length - 1)];
+  bear.classList.add('wiggle');
+  setTimeout(() => bear.classList.remove('wiggle'), 500);
+
+  if (noClicks === 3)  question.innerHTML = 'I breached Ditto\'s firewall…<br/><em>and you\'re saying no?!</em> 🥺';
+  if (noClicks === 6)  question.innerHTML = 'Security team is en route…<br/>still worth it for you 💔';
+  if (noClicks === 9)  question.innerHTML = '<em>PLEASE!!</em><br/>The letter said it all!!!';
+
+  const scale = Math.max(0.5, 1 - noClicks * 0.05);
+  btnNo.style.transform = `scale(${scale})`;
+  btnNo.style.opacity   = Math.max(0.3, 1 - noClicks * 0.06).toString();
+
+  const card = document.getElementById('mainCard');
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  const bw = (btnNo.offsetWidth || 90) * scale, bh = (btnNo.offsetHeight || 45) * scale;
+  let nx, ny, tries = 0;
+  do {
+    nx = 16 + Math.random() * (cw - bw - 32);
+    ny = 16 + Math.random() * (ch - bh - 32);
+    tries++;
+  } while (tries < 30 && Math.hypot(nx - parseFloat(btnNo.style.left), ny - parseFloat(btnNo.style.top)) < 80);
+
+  btnNo.style.transition = 'left .4s cubic-bezier(.34,1.4,.64,1), top .4s cubic-bezier(.34,1.4,.64,1), transform .4s, opacity .4s';
+  btnNo.style.left = nx + 'px';
+  btnNo.style.top  = ny + 'px';
+  setTimeout(() => { isRunning = false; }, 420);
+}
+
+btnNo.addEventListener('mouseenter', runAway);
+btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); runAway(); }, { passive: false });
+
+/* ── Say yes ── */
+function sayYes() {
+  const burst = document.getElementById('heartBurst');
+  ['💕','💗','💓','✨','🌸','🎀','💖'].forEach((item, i) => {
+    const h = document.createElement('span');
+    h.className = 'burst-heart'; h.textContent = item;
+    const angle = (i / 7) * 360, dist = 70 + Math.random() * 50;
+    h.style.setProperty('--tx', `${Math.cos(angle * Math.PI/180) * dist}px`);
+    h.style.setProperty('--ty', `${Math.sin(angle * Math.PI/180) * dist}px`);
+    h.style.left = h.style.top = '50%';
+    h.style.animationDelay = (Math.random() * .3) + 's';
+    burst.appendChild(h);
+  });
+  setTimeout(() => goToStep(2), 500);
+}
+
+/* ── Steps ── */
+const choices = { restaurant: null, activity: null };
+
+function goToStep(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById('step' + i).style.display = (i === n) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.pdot').forEach((d, i) => {
+    d.classList.remove('active', 'done');
+    if (i + 1 < n)  d.classList.add('done');
+    if (i + 1 === n) d.classList.add('active');
+  });
+  if (n === 4) showFinal();
+}
+
+function selectChoice(type, el, icon, label) {
+  const grid = type === 'restaurant' ? 'restaurantGrid' : 'activityGrid';
+  document.querySelectorAll('#' + grid + ' .choice-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  choices[type] = { icon, label };
+  document.getElementById(type === 'restaurant' ? 'nextStep2' : 'nextStep3').classList.add('active');
+}
+
+function showFinal() {
+  document.getElementById('finalRestIcon').textContent = choices.restaurant?.icon || '🍽️';
+  document.getElementById('finalRestText').textContent = choices.restaurant?.label || 'Dinner';
+  document.getElementById('finalActIcon').textContent  = choices.activity?.icon   || '🎉';
+  document.getElementById('finalActText').textContent  = choices.activity?.label  || 'Activity';
+  for (let i = 0; i < 24; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart-particle';
+    el.textContent = ['💕','🌸','✨','💖'][i % 4];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+    el.style.animationDuration = (3 + Math.random() * 4) + 's';
+    el.style.animationDelay = '0s';
+    bgHearts.appendChild(el);
+  }
+}
+</script>
+</body>
+</html>
